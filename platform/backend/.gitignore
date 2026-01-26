@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+logs/
+npm-debug.log*
+
+# OS / Editor files
+.DS_Store
+.vscode/

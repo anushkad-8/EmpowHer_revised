@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Outcome Equity Engine</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Equity Engine</h2>
+        <p>AI Talent Auditor</p>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Outcome Fairness Audit</h1>
+            <p>Identifying invisible bias through objective merit simulation.</p>
+        </header>
+
+        <div class="card">
+            <h3>Step 1: Merit Metrics</h3>
+            <form id="auditForm">
+                <div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <select id="job_title" required>
+                        <option value="Software Engineer">Software Engineer</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="Manager">Manager</option>
+                        <option value="IT">IT</option>
+                        <option value="Financial Analyst">Financial Analyst</option>
+                    </select>
+                    <select id="department" required>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Management">Management</option>
+                    </select>
+                    <input type="number" id="performance" placeholder="Performance (1-5)" min="1" max="5" value="5">
+                    <input type="number" id="seniority" placeholder="Seniority (1-5)" min="1" max="5" value="3">
+                    <input type="number" id="actual_pay" placeholder="Current Salary ($)" style="grid-column: span 2;" required>
+                </div>
+                <button type="submit" style="width: 100%; margin-top: 15px; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Run Fairness Audit</button>
+            </form>
+        </div>
+
+        <div id="reportSection" class="report-card hidden">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                <h2 id="resStatus" style="margin: 0;">--</h2>
+                <h2 id="resReadiness" style="margin: 0; color: #64748b;">0%</h2>
+            </div>
+            <p id="resRecommendation" style="background: #f8fafc; padding: 15px; border-radius: 6px; margin: 15px 0; border-left: 4px solid #2563eb;"></p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; text-align: center;">
+                <div><small>Value Gap</small><h3 id="resGap" style="color: #ef4444;">$0</h3></div>
+                <div><small>AI Fair Pay</small><h3 id="resFair">$0</h3></div>
+                <div><small>Equity Score</small><h3 id="resEquity">0.0</h3></div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
