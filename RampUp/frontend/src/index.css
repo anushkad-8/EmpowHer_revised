@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Enterprise-grade design system - Material You / Fluent UI inspired */
+@layer components {
+  /* Sober, professional color palette */
+  .bg-primary-50 {
+    background-color: #f8f7ff;
+  }
+  
+  .bg-primary-100 {
+    background-color: #e6e4ff;
+  }
+  
+  .bg-primary-600 {
+    background-color: #5d52ff;
+  }
+  
+  .text-primary-600 {
+    color: #5d52ff;
+  }
+  
+  .text-primary-700 {
+    color: #4a3dff;
+  }
+  
+  /* Calm, smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Professional typography scale */
+  .text-display {
+    @apply text-3xl font-bold text-gray-900 tracking-tight;
+  }
+  
+  .text-heading {
+    @apply text-xl font-semibold text-gray-800 tracking-tight;
+  }
+  
+  .text-body {
+    @apply text-base text-gray-700 leading-relaxed;
+  }
+  
+  .text-caption {
+    @apply text-sm text-gray-600 leading-relaxed;
+  }
+  
+  /* Improved spacing system */
+  .spacing-section {
+    @apply mb-8;
+  }
+  
+  .spacing-element {
+    @apply mb-6;
+  }
+  
+  .spacing-small {
+    @apply mb-4;
+  }
+  
+  /* Card elevation system */
+  .card-elevation-1 {
+    @apply bg-white rounded-lg border border-gray-200 shadow-sm;
+  }
+  
+  .card-elevation-2 {
+    @apply bg-white rounded-lg border border-gray-200 shadow-md;
+  }
+  
+  /* Focus states - accessible and calm */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+}
+
+/* Smooth animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Journey stage transitions */
+.journey-transition {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subtle hover effects */
+.hover-lift {
+  @apply transition-transform duration-200;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
