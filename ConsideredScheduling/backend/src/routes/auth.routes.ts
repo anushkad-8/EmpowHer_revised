@@ -59,7 +59,7 @@ router.post('/register', async (req, res, next) => {
 
     // Generate JWT
     const token = jwt.sign(
-      { userId: user.id, role: user.role },
+      { userId: toStringId(user._id), role: user.role },
       process.env.JWT_SECRET!,
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );

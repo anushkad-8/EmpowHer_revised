@@ -14,20 +14,18 @@ import Settings from './pages/Settings';
 import Analytics from './pages/Analytics';
 
 function App() {
-  const { isAuthenticated, autoAuthenticateDemo } = useAuthStore();
+  const { autoAuthenticateDemo } = useAuthStore();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     // Auto-authenticate with demo user on app load
     const initializeAuth = async () => {
-      if (!isAuthenticated) {
-        autoAuthenticateDemo();
-      }
+      await autoAuthenticateDemo();
       setIsLoading(false);
     };
 
     initializeAuth();
-  }, []);
+  }, [autoAuthenticateDemo]);
 
   // Show loading while authenticating
   if (isLoading) {

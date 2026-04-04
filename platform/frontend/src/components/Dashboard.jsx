@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Dashboard.css';
 
+const PLATFORM_API_BASE_URL = import.meta.env.VITE_PLATFORM_API_URL || 'http://localhost:5000';
+
 const Dashboard = () => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -16,7 +18,7 @@ const Dashboard = () => {
             }
             
             try {
-                const response = await fetch('http://localhost:5000/auth/me', {
+                const response = await fetch(`${PLATFORM_API_BASE_URL}/auth/me`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 

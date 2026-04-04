@@ -1,0 +1,19 @@
+{
+  "name": "empowher-revised-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EmpowHer unified platform monorepo",
+  "scripts": {
+    "install:all": "npm run install:js",
+    "install:js": "npm --prefix platform/backend install && npm --prefix platform/frontend install && npm --prefix RampUp/backend install && npm --prefix RampUp/frontend install && npm --prefix ChildCareSupport/backend install && npm --prefix ChildCareSupport/frontend install && npm --prefix ConsideredScheduling/backend install && npm --prefix ConsideredScheduling/frontend install",
+    "prepare:env": "node scripts/sync-root-env.mjs",
+    "dev": "npm run prepare:env && concurrently -k -n PLATFORM_API,PLATFORM_UI,RAMPUP_API,RAMPUP_UI,CHILDCARE_API,CHILDCARE_UI,SCHEDULING_API,SCHEDULING_UI,OUTCOME_EQUITY -c cyan,blue,green,magenta,yellow,white,red,gray,cyan \"npm --prefix platform/backend run dev\" \"npm --prefix platform/frontend run dev\" \"npm --prefix RampUp/backend run dev\" \"npm --prefix RampUp/frontend run dev\" \"npm --prefix ChildCareSupport/backend run dev\" \"npm --prefix ChildCareSupport/frontend run dev\" \"npm --prefix ConsideredScheduling/backend run dev\" \"npm --prefix ConsideredScheduling/frontend run dev\" \".\\.venv\\Scripts\\python.exe OutcomeEquity/app.py\"",
+    "dev:platform": "npm run prepare:env && concurrently -k -n PLATFORM_API,PLATFORM_UI -c cyan,blue \"npm --prefix platform/backend run dev\" \"npm --prefix platform/frontend run dev\"",
+    "dev:features": "npm run prepare:env && concurrently -k -n RAMPUP_API,RAMPUP_UI,CHILDCARE_API,CHILDCARE_UI,SCHEDULING_API,SCHEDULING_UI,OUTCOME_EQUITY -c green,magenta,yellow,white,red,gray,cyan \"npm --prefix RampUp/backend run dev\" \"npm --prefix RampUp/frontend run dev\" \"npm --prefix ChildCareSupport/backend run dev\" \"npm --prefix ChildCareSupport/frontend run dev\" \"npm --prefix ConsideredScheduling/backend run dev\" \"npm --prefix ConsideredScheduling/frontend run dev\" \".\\.venv\\Scripts\\python.exe OutcomeEquity/app.py\"",
+    "health:check": "node scripts/health-check.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "dotenv": "^16.6.1"
+  }
+}

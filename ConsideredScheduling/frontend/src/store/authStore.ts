@@ -22,8 +22,12 @@ interface AuthState {
   register: (email: string, name: string, password: string) => Promise<void>;
   logout: () => void;
   setAuth: (user: User, token: string) => void;
-  autoAuthenticateDemo: () => void;
+  autoAuthenticateDemo: () => Promise<void>;
 }
+
+const DEMO_EMAIL = 'demo@consideredscheduling.com';
+const DEMO_NAME = 'Demo User';
+const DEMO_PASSWORD = 'DemoPass@123';
 
 export const useAuthStore = create<AuthState>()(
   persist(
@@ -57,21 +61,50 @@ export const useAuthStore = create<AuthState>()(
         set({ user, token, isAuthenticated: true });
         api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
       },
-      autoAuthenticateDemo: () => {
-        // Auto-authenticate with a demo user for direct access
-        const demoUser: User = {
-          id: 'demo-user-' + Date.now(),
-          email: 'demo@consideredscheduling.com',
-          name: 'Demo User',
-          role: 'manager'
-        };
-        const demoToken = 'demo-token-' + Date.now();
-        set({
-          user: demoUser,
-          token: demoToken,
-          isAuthenticated: true,
-        });
-        api.defaults.headers.common['Authorization'] = `Bearer ${demoToken}`;
+      autoAuthenticateDemo: async () => {
+        try {
+          let loginResponse;
+
+          try {
+            loginResponse = await api.post('/auth/login', {
+              email: DEMO_EMAIL,
+              password: DEMO_PASSWORD,
+            });
+          } catch (error: any) {
+            // Create demo account if it does not exist yet.
+            if (error?.response?.status === 401 || error?.response?.status === 400) {
+              await api.post('/auth/register', {
+                email: DEMO_EMAIL,
+                name: DEMO_NAME,
+                password: DEMO_PASSWORD,
+                role: 'manager',
+              });
+              loginResponse = await api.post('/auth/login', {
+                email: DEMO_EMAIL,
+                password: DEMO_PASSWORD,
+              });
+            } else {
+              throw error;
+            }
+          }
+
+          set({
+            user: loginResponse.data.user,
+            token: loginResponse.data.token,
+            isAuthenticated: true,
+          });
+          api.defaults.headers.common['Authorization'] = `Bearer ${loginResponse.data.token}`;
+        } catch (error) {
+          // Fallback to local demo auth when backend is unavailable.
+          const demoUser: User = {
+            id: 'demo-user-local',
+            email: DEMO_EMAIL,
+            name: DEMO_NAME,
+            role: 'manager',
+          };
+          set({ user: demoUser, token: null, isAuthenticated: true });
+          delete api.defaults.headers.common['Authorization'];
+        }
       },
     }),
     {

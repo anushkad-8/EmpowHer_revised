@@ -28,7 +28,14 @@ const apiCall = async (endpoint, options = {}) => {
 
 // Get complete ramp-up plan for a user
 export const getRampUpPlan = async (userId) => {
-  return apiCall(`/plan/${userId}`);
+  try {
+    return await apiCall(`/plan/${userId}`);
+  } catch (error) {
+    if (error?.message?.toLowerCase().includes("plan not found")) {
+      return null;
+    }
+    throw error;
+  }
 };
 
 // Create a new ramp-up plan

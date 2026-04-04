@@ -8,6 +8,22 @@ const api = axios.create({
   baseURL: '/api'
 });
 
+const DEMO_USER = {
+  name: 'Demo Parent',
+  email: 'demo@childcaresupport.com',
+  password: 'DemoPass@123',
+  organization: 'EmpowHer',
+  location: {
+    type: 'Point',
+    coordinates: [73.8567, 18.5204],
+    address: 'Pune, Maharashtra',
+  },
+  profile: {
+    phone: '+91 9000000000',
+    numberOfChildren: 1,
+  },
+};
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('token'));
@@ -17,9 +33,43 @@ export const AuthProvider = ({ children }) => {
     if (token) {
       loadUser();
     } else {
-      setLoading(false);
+      bootstrapDemoSession();
     }
   }, [token]);
+
+  const bootstrapDemoSession = async () => {
+    try {
+      let response;
+      try {
+        response = await api.post('/auth/login', {
+          email: DEMO_USER.email,
+          password: DEMO_USER.password,
+        });
+      } catch (loginError) {
+        const status = loginError.response?.status;
+        if (status === 401 || status === 404 || status === 400) {
+          await api.post('/auth/register', DEMO_USER);
+          response = await api.post('/auth/login', {
+            email: DEMO_USER.email,
+            password: DEMO_USER.password,
+          });
+        } else {
+          throw loginError;
+        }
+      }
+
+      const { token: newToken, user: userData } = response.data;
+      localStorage.setItem('token', newToken);
+      setToken(newToken);
+      setUser(userData);
+      api.defaults.headers.common['Authorization'] = `Bearer ${newToken}`;
+    } catch (error) {
+      console.error('Demo bootstrap failed:', error);
+      setLoading(false);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const loadUser = async () => {
     try {

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Login.css';
 
+const PLATFORM_API_BASE_URL = import.meta.env.VITE_PLATFORM_API_URL || 'http://localhost:5000';
+
 const Login = () => {
     const [email, setEmail] = useState('');
     const [role, setRole] = useState('Employee');
@@ -23,7 +25,7 @@ const Login = () => {
         setError('');
         
         try {
-            const response = await fetch('http://localhost:5000/auth/login', {
+            const response = await fetch(`${PLATFORM_API_BASE_URL}/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, role })

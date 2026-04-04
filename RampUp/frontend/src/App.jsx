@@ -1,5 +1,4 @@
 import { AuthProvider, useAuth } from "./context/AuthContext";
-import Login from "./pages/Login";
 import RampUpJourney from "./pages/RampUpJourney";
 
 function AppContent() {
@@ -11,10 +10,6 @@ function AppContent() {
         <p className="text-gray-500">Loading…</p>
       </div>
     );
-  }
-
-  if (!user) {
-    return <Login />;
   }
 
   return <RampUpJourney />;

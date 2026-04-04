@@ -34,7 +34,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       // Clear auth on 401
       localStorage.removeItem('auth-storage');
-      window.location.href = '/login';
+      window.location.href = '/';
     }
     return Promise.reject(error);
   }

@@ -28,6 +28,15 @@ export function AuthProvider({ children }) {
         const parsed = JSON.parse(stored);
         const found = DEMO_USERS.find((u) => u.id === parsed.id);
         if (found) setUser(found);
+        else {
+          const fallback = DEMO_USERS[1];
+          setUser(fallback);
+          localStorage.setItem(AUTH_KEY, JSON.stringify({ id: fallback.id, role: fallback.role }));
+        }
+      } else {
+        const fallback = DEMO_USERS[1];
+        setUser(fallback);
+        localStorage.setItem(AUTH_KEY, JSON.stringify({ id: fallback.id, role: fallback.role }));
       }
     } catch (_) {}
     setReady(true);

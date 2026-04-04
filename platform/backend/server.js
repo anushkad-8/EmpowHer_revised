@@ -18,6 +18,8 @@ const users = [
   { id: 5, name: "Yogiraj Chaukhande", email: "yogiraj@example.com", role: "Employee" },
 ];
 
+const getNextUserId = () => Math.max(...users.map((user) => user.id), 0) + 1;
+
 // POST /auth/login
 app.post("/auth/login", (req, res) => {
   const { email, role } = req.body;
@@ -36,7 +38,54 @@ app.post("/auth/login", (req, res) => {
     { expiresIn: "24h" }
   );
 
-  res.json({ token });
+  res.json({
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  });
+});
+
+// POST /auth/register
+app.post("/auth/register", (req, res) => {
+  const { name, email, role } = req.body;
+
+  if (!name || !email || !role) {
+    return res.status(400).json({ message: "Name, email, and role are required" });
+  }
+
+  const existingUser = users.find((user) => user.email === email);
+  if (existingUser) {
+    return res.status(400).json({ message: "User already exists" });
+  }
+
+  const user = {
+    id: getNextUserId(),
+    name,
+    email,
+    role,
+  };
+
+  users.push(user);
+
+  const token = jwt.sign(
+    { userId: user.id, name: user.name, role: user.role },
+    SECRET_KEY,
+    { expiresIn: "24h" }
+  );
+
+  res.status(201).json({
+    token,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  });
 });
 
 // GET /auth/me

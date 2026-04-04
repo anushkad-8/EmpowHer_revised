@@ -127,7 +127,7 @@ export default function RampUpJourney() {
     );
   }
 
-  if (phaseError || planError) {
+  if ((phaseError || planError) && !plan) {
     return (
       <div className="min-h-screen bg-[#fafafa] flex items-center justify-center">
         <div className="text-center max-w-md">
